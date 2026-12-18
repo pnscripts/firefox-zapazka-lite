@@ -34,6 +34,8 @@ jobs:
       # The extension ships no npm package; everything here is a build tool.
       # deepmerge (through addons-linter) has a low advisory with no fixed
       # release, so the gate is moderate and above.
+      # css-what below 8.1.0 has moderate advisories (GHSA-4x64, 2xp8, 9j36) and
+      # cheerio-select still asks for ^6, so package.json overrides it to ^8.1.0.
       - name: npm audit
         run: npm audit --audit-level=moderate
       - name: Tests
